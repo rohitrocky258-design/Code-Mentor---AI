@@ -1,0 +1,1376 @@
+[
+ {
+  "slug": "sum-of-two-numbers",
+  "title": "Sum of Two Numbers",
+  "topic": "variables",
+  "difficulty": "easy",
+  "description": "Read two integers and print their sum.\n\nThis warm-up practises storing values in variables and combining them.",
+  "input_format": "A single line with two integers `a` and `b` separated by a space.",
+  "output_format": "Print `a + b`.",
+  "constraints": "-10^9 ≤ a, b ≤ 10^9",
+  "sample_input": "3 5\n",
+  "sample_output": "8\n",
+  "test_cases": [
+   {
+    "input": "3 5\n",
+    "expected_output": "8\n",
+    "is_hidden": false
+   },
+   {
+    "input": "-4 10\n",
+    "expected_output": "6\n",
+    "is_hidden": false
+   },
+   {
+    "input": "0 0\n",
+    "expected_output": "0\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1000000000 1000000000\n",
+    "expected_output": "2000000000\n",
+    "is_hidden": true
+   },
+   {
+    "input": "-7 -8\n",
+    "expected_output": "-15\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "celsius-to-fahrenheit",
+  "title": "Celsius to Fahrenheit",
+  "topic": "data-types",
+  "difficulty": "easy",
+  "description": "Convert a temperature from Celsius to Fahrenheit using `F = C × 9 / 5 + 32`.\n\nWatch out for integer division — the answer must be a decimal number.",
+  "input_format": "One number `C` (may be decimal).",
+  "output_format": "Print `F` rounded to exactly 2 decimal places.",
+  "constraints": "-273.15 ≤ C ≤ 10^4",
+  "sample_input": "100\n",
+  "sample_output": "212.00\n",
+  "test_cases": [
+   {
+    "input": "100\n",
+    "expected_output": "212.00\n",
+    "is_hidden": false
+   },
+   {
+    "input": "36.6\n",
+    "expected_output": "97.88\n",
+    "is_hidden": false
+   },
+   {
+    "input": "0\n",
+    "expected_output": "32.00\n",
+    "is_hidden": true
+   },
+   {
+    "input": "-40\n",
+    "expected_output": "-40.00\n",
+    "is_hidden": true
+   },
+   {
+    "input": "-273.15\n",
+    "expected_output": "-459.67\n",
+    "is_hidden": true
+   },
+   {
+    "input": "25.5\n",
+    "expected_output": "77.90\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "hello-name",
+  "title": "Personal Greeting",
+  "topic": "input-output",
+  "difficulty": "easy",
+  "description": "Read a person's name and greet them.\n\nFor input `Ada` print `Hello, Ada!`",
+  "input_format": "One line containing a name (may contain spaces).",
+  "output_format": "Print `Hello, <name>!`",
+  "constraints": "1 ≤ length of name ≤ 100",
+  "sample_input": "Ada\n",
+  "sample_output": "Hello, Ada!\n",
+  "test_cases": [
+   {
+    "input": "Ada\n",
+    "expected_output": "Hello, Ada!\n",
+    "is_hidden": false
+   },
+   {
+    "input": "Grace Hopper\n",
+    "expected_output": "Hello, Grace Hopper!\n",
+    "is_hidden": false
+   },
+   {
+    "input": "Linus\n",
+    "expected_output": "Hello, Linus!\n",
+    "is_hidden": true
+   },
+   {
+    "input": "Alan Turing\n",
+    "expected_output": "Hello, Alan Turing!\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "even-or-odd",
+  "title": "Even or Odd",
+  "topic": "operators",
+  "difficulty": "easy",
+  "description": "Given an integer `n`, print `Even` if it is divisible by 2, otherwise `Odd`.\n\nHint: the modulo operator `%` gives the remainder of a division.",
+  "input_format": "A single integer `n`.",
+  "output_format": "`Even` or `Odd`.",
+  "constraints": "-10^9 ≤ n ≤ 10^9",
+  "sample_input": "4\n",
+  "sample_output": "Even\n",
+  "test_cases": [
+   {
+    "input": "4\n",
+    "expected_output": "Even\n",
+    "is_hidden": false
+   },
+   {
+    "input": "7\n",
+    "expected_output": "Odd\n",
+    "is_hidden": false
+   },
+   {
+    "input": "0\n",
+    "expected_output": "Even\n",
+    "is_hidden": true
+   },
+   {
+    "input": "-3\n",
+    "expected_output": "Odd\n",
+    "is_hidden": true
+   },
+   {
+    "input": "-10\n",
+    "expected_output": "Even\n",
+    "is_hidden": true
+   },
+   {
+    "input": "999999999\n",
+    "expected_output": "Odd\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "largest-of-three",
+  "title": "Largest of Three",
+  "topic": "conditions",
+  "difficulty": "easy",
+  "description": "Read three integers and print the largest one using `if` / `else` comparisons.",
+  "input_format": "One line with three integers.",
+  "output_format": "The largest of the three.",
+  "constraints": "-10^9 ≤ values ≤ 10^9",
+  "sample_input": "3 9 5\n",
+  "sample_output": "9\n",
+  "test_cases": [
+   {
+    "input": "3 9 5\n",
+    "expected_output": "9\n",
+    "is_hidden": false
+   },
+   {
+    "input": "-1 -5 -3\n",
+    "expected_output": "-1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "7 7 2\n",
+    "expected_output": "7\n",
+    "is_hidden": true
+   },
+   {
+    "input": "0 0 0\n",
+    "expected_output": "0\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1 2 3\n",
+    "expected_output": "3\n",
+    "is_hidden": true
+   },
+   {
+    "input": "10 -10 9\n",
+    "expected_output": "10\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "leap-year",
+  "title": "Leap Year",
+  "topic": "conditions",
+  "difficulty": "easy",
+  "description": "A year is a leap year if it is divisible by 4, **except** years divisible by 100, **unless** they are also divisible by 400.\n\nPrint `Leap` or `Not Leap`.",
+  "input_format": "A single integer `year`.",
+  "output_format": "`Leap` or `Not Leap`.",
+  "constraints": "1 ≤ year ≤ 10^5",
+  "sample_input": "2024\n",
+  "sample_output": "Leap\n",
+  "test_cases": [
+   {
+    "input": "2024\n",
+    "expected_output": "Leap\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1900\n",
+    "expected_output": "Not Leap\n",
+    "is_hidden": false
+   },
+   {
+    "input": "2000\n",
+    "expected_output": "Leap\n",
+    "is_hidden": true
+   },
+   {
+    "input": "2023\n",
+    "expected_output": "Not Leap\n",
+    "is_hidden": true
+   },
+   {
+    "input": "2100\n",
+    "expected_output": "Not Leap\n",
+    "is_hidden": true
+   },
+   {
+    "input": "2400\n",
+    "expected_output": "Leap\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "sum-of-digits",
+  "title": "Sum of Digits",
+  "topic": "loops",
+  "difficulty": "easy",
+  "description": "Given a non-negative integer `n`, print the sum of its digits using a loop (repeatedly take `n % 10` and divide by 10).",
+  "input_format": "A single non-negative integer `n`.",
+  "output_format": "The sum of the digits of `n`.",
+  "constraints": "0 ≤ n ≤ 10^18",
+  "sample_input": "1234\n",
+  "sample_output": "10\n",
+  "test_cases": [
+   {
+    "input": "1234\n",
+    "expected_output": "10\n",
+    "is_hidden": false
+   },
+   {
+    "input": "0\n",
+    "expected_output": "0\n",
+    "is_hidden": false
+   },
+   {
+    "input": "9\n",
+    "expected_output": "9\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1000000000000000000\n",
+    "expected_output": "1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "987654321\n",
+    "expected_output": "45\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "fizzbuzz",
+  "title": "FizzBuzz",
+  "topic": "loops",
+  "difficulty": "easy",
+  "description": "Print the numbers from 1 to `n`, one per line. For multiples of 3 print `Fizz`, for multiples of 5 print `Buzz`, and for multiples of both print `FizzBuzz`.",
+  "input_format": "A single integer `n`.",
+  "output_format": "`n` lines as described.",
+  "constraints": "1 ≤ n ≤ 1000",
+  "sample_input": "5\n",
+  "sample_output": "1\n2\nFizz\n4\nBuzz\n",
+  "test_cases": [
+   {
+    "input": "5\n",
+    "expected_output": "1\n2\nFizz\n4\nBuzz\n",
+    "is_hidden": false
+   },
+   {
+    "input": "15\n",
+    "expected_output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "30\n",
+    "expected_output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "right-triangle-pattern",
+  "title": "Right Triangle Pattern",
+  "topic": "nested-loops",
+  "difficulty": "easy",
+  "description": "Print a right-angled triangle of `*` with `n` rows. Row `i` (1-based) contains `i` stars.\n\nThis needs a loop inside a loop.",
+  "input_format": "A single integer `n`.",
+  "output_format": "`n` lines; line `i` has `i` asterisks and nothing else.",
+  "constraints": "1 ≤ n ≤ 50",
+  "sample_input": "3\n",
+  "sample_output": "*\n**\n***\n",
+  "test_cases": [
+   {
+    "input": "3\n",
+    "expected_output": "*\n**\n***\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "*\n",
+    "is_hidden": false
+   },
+   {
+    "input": "5\n",
+    "expected_output": "*\n**\n***\n****\n*****\n",
+    "is_hidden": true
+   },
+   {
+    "input": "8\n",
+    "expected_output": "*\n**\n***\n****\n*****\n******\n*******\n********\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "multiplication-table",
+  "title": "Multiplication Grid",
+  "topic": "nested-loops",
+  "difficulty": "medium",
+  "description": "Print an `n × n` multiplication grid. The value in row `i`, column `j` (both 1-based) is `i * j`. Separate values in a row with a single space.",
+  "input_format": "A single integer `n`.",
+  "output_format": "`n` lines with `n` space-separated integers each.",
+  "constraints": "1 ≤ n ≤ 20",
+  "sample_input": "3\n",
+  "sample_output": "1 2 3\n2 4 6\n3 6 9\n",
+  "test_cases": [
+   {
+    "input": "3\n",
+    "expected_output": "1 2 3\n2 4 6\n3 6 9\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "5\n",
+    "expected_output": "1 2 3 4 5\n2 4 6 8 10\n3 6 9 12 15\n4 8 12 16 20\n5 10 15 20 25\n",
+    "is_hidden": true
+   },
+   {
+    "input": "10\n",
+    "expected_output": "1 2 3 4 5 6 7 8 9 10\n2 4 6 8 10 12 14 16 18 20\n3 6 9 12 15 18 21 24 27 30\n4 8 12 16 20 24 28 32 36 40\n5 10 15 20 25 30 35 40 45 50\n6 12 18 24 30 36 42 48 54 60\n7 14 21 28 35 42 49 56 63 70\n8 16 24 32 40 48 56 64 72 80\n9 18 27 36 45 54 63 72 81 90\n10 20 30 40 50 60 70 80 90 100\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "prime-check",
+  "title": "Prime Number Check",
+  "topic": "functions",
+  "difficulty": "easy",
+  "description": "Write a function `is_prime(n)` and use it to print `Prime` or `Not Prime`.\n\nRemember: 0 and 1 are not prime. You only need to test divisors up to √n.",
+  "input_format": "A single integer `n`.",
+  "output_format": "`Prime` or `Not Prime`.",
+  "constraints": "0 ≤ n ≤ 10^9",
+  "sample_input": "7\n",
+  "sample_output": "Prime\n",
+  "test_cases": [
+   {
+    "input": "7\n",
+    "expected_output": "Prime\n",
+    "is_hidden": false
+   },
+   {
+    "input": "10\n",
+    "expected_output": "Not Prime\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "Not Prime\n",
+    "is_hidden": true
+   },
+   {
+    "input": "2\n",
+    "expected_output": "Prime\n",
+    "is_hidden": true
+   },
+   {
+    "input": "0\n",
+    "expected_output": "Not Prime\n",
+    "is_hidden": true
+   },
+   {
+    "input": "999999937\n",
+    "expected_output": "Prime\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1000000000\n",
+    "expected_output": "Not Prime\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "gcd-lcm",
+  "title": "GCD and LCM",
+  "topic": "functions",
+  "difficulty": "medium",
+  "description": "Write a function that computes the greatest common divisor of two positive integers using the Euclidean algorithm, then use it to find the least common multiple (`lcm = a / gcd * b`).\n\nPrint the GCD and the LCM separated by a space.",
+  "input_format": "Two positive integers `a` and `b`.",
+  "output_format": "`gcd lcm`",
+  "constraints": "1 ≤ a, b ≤ 10^9",
+  "sample_input": "12 18\n",
+  "sample_output": "6 36\n",
+  "test_cases": [
+   {
+    "input": "12 18\n",
+    "expected_output": "6 36\n",
+    "is_hidden": false
+   },
+   {
+    "input": "7 13\n",
+    "expected_output": "1 91\n",
+    "is_hidden": false
+   },
+   {
+    "input": "100 10\n",
+    "expected_output": "10 100\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1 1\n",
+    "expected_output": "1 1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1000000000 999999999\n",
+    "expected_output": "1 999999999000000000\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "factorial-recursion",
+  "title": "Factorial using Recursion",
+  "topic": "recursion",
+  "difficulty": "easy",
+  "description": "Compute `n!` with a **recursive** function: `fact(0) = 1`, `fact(n) = n × fact(n-1)`.",
+  "input_format": "A single integer `n`.",
+  "output_format": "The value of `n!`.",
+  "constraints": "0 ≤ n ≤ 20 (the result fits in a 64-bit integer)",
+  "sample_input": "5\n",
+  "sample_output": "120\n",
+  "test_cases": [
+   {
+    "input": "5\n",
+    "expected_output": "120\n",
+    "is_hidden": false
+   },
+   {
+    "input": "0\n",
+    "expected_output": "1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "10\n",
+    "expected_output": "3628800\n",
+    "is_hidden": true
+   },
+   {
+    "input": "20\n",
+    "expected_output": "2432902008176640000\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "fibonacci-series",
+  "title": "Fibonacci Series",
+  "topic": "recursion",
+  "difficulty": "easy",
+  "description": "Print the first `n` Fibonacci numbers, starting `0 1 1 2 3 ...`, separated by spaces.\n\nTry writing it recursively first, then think about why that becomes slow.",
+  "input_format": "A single integer `n`.",
+  "output_format": "`n` space-separated Fibonacci numbers.",
+  "constraints": "1 ≤ n ≤ 50",
+  "sample_input": "5\n",
+  "sample_output": "0 1 1 2 3\n",
+  "test_cases": [
+   {
+    "input": "5\n",
+    "expected_output": "0 1 1 2 3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "0\n",
+    "is_hidden": false
+   },
+   {
+    "input": "2\n",
+    "expected_output": "0 1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "10\n",
+    "expected_output": "0 1 1 2 3 5 8 13 21 34\n",
+    "is_hidden": true
+   },
+   {
+    "input": "50\n",
+    "expected_output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073 4807526976 7778742049\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "tower-of-hanoi",
+  "title": "Tower of Hanoi",
+  "topic": "recursion",
+  "difficulty": "medium",
+  "description": "Move `n` disks from peg `A` to peg `C` using peg `B`, never placing a larger disk on a smaller one. Print each move as `Move disk <k> from <X> to <Y>`, then a final line `Total moves: <m>`.",
+  "input_format": "A single integer `n`.",
+  "output_format": "One line per move, then the total.",
+  "constraints": "1 ≤ n ≤ 10",
+  "sample_input": "2\n",
+  "sample_output": "Move disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nTotal moves: 3\n",
+  "test_cases": [
+   {
+    "input": "2\n",
+    "expected_output": "Move disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nTotal moves: 3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n",
+    "expected_output": "Move disk 1 from A to C\nTotal moves: 1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3\n",
+    "expected_output": "Move disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 3 from A to C\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C\nTotal moves: 7\n",
+    "is_hidden": true
+   },
+   {
+    "input": "4\n",
+    "expected_output": "Move disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 3 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 4 from A to C\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 3 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nTotal moves: 15\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "largest-in-array",
+  "title": "Find the Largest Number in an Array",
+  "topic": "arrays",
+  "difficulty": "easy",
+  "description": "Given `n` integers, print the largest one. Do it with a single pass through the array (don't sort).",
+  "input_format": "First line: `n`. Second line: `n` space-separated integers.",
+  "output_format": "The maximum value.",
+  "constraints": "1 ≤ n ≤ 10^5, -10^9 ≤ values ≤ 10^9",
+  "sample_input": "5\n3 9 2 7 4\n",
+  "sample_output": "9\n",
+  "test_cases": [
+   {
+    "input": "5\n3 9 2 7 4\n",
+    "expected_output": "9\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3\n-5 -1 -9\n",
+    "expected_output": "-1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n42\n",
+    "expected_output": "42\n",
+    "is_hidden": true
+   },
+   {
+    "input": "6\n1 1 1 1 1 1\n",
+    "expected_output": "1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "4\n-1000000000 0 1000000000 5\n",
+    "expected_output": "1000000000\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "second-largest",
+  "title": "Second Largest Distinct Element",
+  "topic": "arrays",
+  "difficulty": "medium",
+  "description": "Print the second largest **distinct** value in the array. If it doesn't exist (all values equal), print `-1`.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "The second largest distinct value, or `-1`.",
+  "constraints": "1 ≤ n ≤ 10^5, 0 ≤ values ≤ 10^9",
+  "sample_input": "5\n3 9 2 7 4\n",
+  "sample_output": "7\n",
+  "test_cases": [
+   {
+    "input": "5\n3 9 2 7 4\n",
+    "expected_output": "7\n",
+    "is_hidden": false
+   },
+   {
+    "input": "4\n5 5 5 5\n",
+    "expected_output": "-1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "5\n10 10 9 8 10\n",
+    "expected_output": "9\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1\n7\n",
+    "expected_output": "-1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "3\n0 1 0\n",
+    "expected_output": "0\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "rotate-array",
+  "title": "Rotate Array Right",
+  "topic": "arrays",
+  "difficulty": "medium",
+  "description": "Rotate an array to the right by `k` steps. Example: `[1 2 3 4 5]` rotated by 2 is `[4 5 1 2 3]`. Note that `k` may be larger than `n`.",
+  "input_format": "First line: `n k`. Second line: `n` integers.",
+  "output_format": "The rotated array, space-separated.",
+  "constraints": "1 ≤ n ≤ 10^5, 0 ≤ k ≤ 10^9",
+  "sample_input": "5 2\n1 2 3 4 5\n",
+  "sample_output": "4 5 1 2 3\n",
+  "test_cases": [
+   {
+    "input": "5 2\n1 2 3 4 5\n",
+    "expected_output": "4 5 1 2 3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3 0\n7 8 9\n",
+    "expected_output": "7 8 9\n",
+    "is_hidden": false
+   },
+   {
+    "input": "4 6\n1 2 3 4\n",
+    "expected_output": "3 4 1 2\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1 100\n5\n",
+    "expected_output": "5\n",
+    "is_hidden": true
+   },
+   {
+    "input": "6 3\n10 20 30 40 50 60\n",
+    "expected_output": "40 50 60 10 20 30\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "reverse-string",
+  "title": "Reverse a String",
+  "topic": "strings",
+  "difficulty": "easy",
+  "description": "Read a line of text and print it reversed, character by character.\n\nTry doing it with a loop or two pointers instead of a built-in reverse.",
+  "input_format": "One line of text (may contain spaces).",
+  "output_format": "The reversed text.",
+  "constraints": "1 ≤ length ≤ 10^4",
+  "sample_input": "hello\n",
+  "sample_output": "olleh\n",
+  "test_cases": [
+   {
+    "input": "hello\n",
+    "expected_output": "olleh\n",
+    "is_hidden": false
+   },
+   {
+    "input": "CodeMentor AI\n",
+    "expected_output": "IA rotneMedoC\n",
+    "is_hidden": false
+   },
+   {
+    "input": "a\n",
+    "expected_output": "a\n",
+    "is_hidden": true
+   },
+   {
+    "input": "racecar\n",
+    "expected_output": "racecar\n",
+    "is_hidden": true
+   },
+   {
+    "input": "12345 abc\n",
+    "expected_output": "cba 54321\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "palindrome-check",
+  "title": "Check for Palindrome",
+  "topic": "strings",
+  "difficulty": "easy",
+  "description": "A phrase is a palindrome if, after lower-casing and removing every character that is not a letter or digit, it reads the same forwards and backwards.\n\nPrint `true` or `false`.",
+  "input_format": "One line of text.",
+  "output_format": "`true` or `false`.",
+  "constraints": "1 ≤ length ≤ 10^5",
+  "sample_input": "A man, a plan, a canal: Panama\n",
+  "sample_output": "true\n",
+  "test_cases": [
+   {
+    "input": "A man, a plan, a canal: Panama\n",
+    "expected_output": "true\n",
+    "is_hidden": false
+   },
+   {
+    "input": "hello\n",
+    "expected_output": "false\n",
+    "is_hidden": false
+   },
+   {
+    "input": "racecar\n",
+    "expected_output": "true\n",
+    "is_hidden": true
+   },
+   {
+    "input": "No 'x' in Nixon\n",
+    "expected_output": "true\n",
+    "is_hidden": true
+   },
+   {
+    "input": "ab\n",
+    "expected_output": "false\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1a2\n",
+    "expected_output": "false\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "anagram-check",
+  "title": "Valid Anagram",
+  "topic": "strings",
+  "difficulty": "medium",
+  "description": "Two lowercase words are anagrams if they contain exactly the same letters with the same counts. Print `YES` or `NO`.\n\nCan you do it in O(n) using a count array or hash map?",
+  "input_format": "Two lines, each a lowercase word.",
+  "output_format": "`YES` or `NO`.",
+  "constraints": "1 ≤ length ≤ 10^5",
+  "sample_input": "listen\nsilent\n",
+  "sample_output": "YES\n",
+  "test_cases": [
+   {
+    "input": "listen\nsilent\n",
+    "expected_output": "YES\n",
+    "is_hidden": false
+   },
+   {
+    "input": "rat\ncar\n",
+    "expected_output": "NO\n",
+    "is_hidden": false
+   },
+   {
+    "input": "a\na\n",
+    "expected_output": "YES\n",
+    "is_hidden": true
+   },
+   {
+    "input": "aab\naba\n",
+    "expected_output": "YES\n",
+    "is_hidden": true
+   },
+   {
+    "input": "abc\nabcd\n",
+    "expected_output": "NO\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "reverse-linked-list",
+  "title": "Reverse a Linked List",
+  "topic": "linked-lists",
+  "difficulty": "medium",
+  "description": "Build a singly linked list from the given values (in order), reverse it **by changing the next pointers**, then print the reversed list as `v1 -> v2 -> ... -> NULL`.\n\nFor an empty list print just `NULL`.",
+  "input_format": "First line: `n`. Second line: `n` integers (empty if `n = 0`).",
+  "output_format": "The reversed list in the format shown.",
+  "constraints": "0 ≤ n ≤ 10^4",
+  "sample_input": "5\n1 2 3 4 5\n",
+  "sample_output": "5 -> 4 -> 3 -> 2 -> 1 -> NULL\n",
+  "test_cases": [
+   {
+    "input": "5\n1 2 3 4 5\n",
+    "expected_output": "5 -> 4 -> 3 -> 2 -> 1 -> NULL\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n42\n",
+    "expected_output": "42 -> NULL\n",
+    "is_hidden": false
+   },
+   {
+    "input": "0\n\n",
+    "expected_output": "NULL\n",
+    "is_hidden": true
+   },
+   {
+    "input": "3\n7 7 1\n",
+    "expected_output": "1 -> 7 -> 7 -> NULL\n",
+    "is_hidden": true
+   },
+   {
+    "input": "4\n-1 0 1 2\n",
+    "expected_output": "2 -> 1 -> 0 -> -1 -> NULL\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "middle-of-linked-list",
+  "title": "Middle of a Linked List",
+  "topic": "linked-lists",
+  "difficulty": "medium",
+  "description": "Build a linked list from the values and print the value of its middle node. If there are two middle nodes, print the **second** one.\n\nTry the slow/fast pointer technique.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "The middle node's value.",
+  "constraints": "1 ≤ n ≤ 10^4",
+  "sample_input": "5\n1 2 3 4 5\n",
+  "sample_output": "3\n",
+  "test_cases": [
+   {
+    "input": "5\n1 2 3 4 5\n",
+    "expected_output": "3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "6\n1 2 3 4 5 6\n",
+    "expected_output": "4\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n9\n",
+    "expected_output": "9\n",
+    "is_hidden": true
+   },
+   {
+    "input": "2\n4 8\n",
+    "expected_output": "8\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "balanced-parentheses",
+  "title": "Balanced Parentheses",
+  "topic": "stacks",
+  "difficulty": "medium",
+  "description": "Given a string of brackets `()[]{}`, determine whether every opening bracket is closed by the same type of bracket in the correct order. Print `Balanced` or `Not Balanced`.",
+  "input_format": "One line containing only bracket characters.",
+  "output_format": "`Balanced` or `Not Balanced`.",
+  "constraints": "1 ≤ length ≤ 10^5",
+  "sample_input": "()[]{}\n",
+  "sample_output": "Balanced\n",
+  "test_cases": [
+   {
+    "input": "()[]{}\n",
+    "expected_output": "Balanced\n",
+    "is_hidden": false
+   },
+   {
+    "input": "([)]\n",
+    "expected_output": "Not Balanced\n",
+    "is_hidden": false
+   },
+   {
+    "input": "{[()]}\n",
+    "expected_output": "Balanced\n",
+    "is_hidden": true
+   },
+   {
+    "input": "((\n",
+    "expected_output": "Not Balanced\n",
+    "is_hidden": true
+   },
+   {
+    "input": "]\n",
+    "expected_output": "Not Balanced\n",
+    "is_hidden": true
+   },
+   {
+    "input": "(()(()))\n",
+    "expected_output": "Balanced\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "stack-implementation",
+  "title": "Stack Implementation",
+  "topic": "stacks",
+  "difficulty": "medium",
+  "description": "Implement a stack and process `q` commands:\n\n- `push x` — push integer x\n- `pop` — remove the top element and print it, or print `EMPTY`\n- `peek` — print the top element, or `EMPTY`\n- `size` — print the number of elements",
+  "input_format": "First line: `q`. Next `q` lines: commands.",
+  "output_format": "One line of output for every `pop`, `peek` and `size` command.",
+  "constraints": "1 ≤ q ≤ 10^5",
+  "sample_input": "6\npush 5\npush 8\npeek\npop\nsize\npop\n",
+  "sample_output": "8\n8\n1\n5\n",
+  "test_cases": [
+   {
+    "input": "6\npush 5\npush 8\npeek\npop\nsize\npop\n",
+    "expected_output": "8\n8\n1\n5\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3\npop\npeek\nsize\n",
+    "expected_output": "EMPTY\nEMPTY\n0\n",
+    "is_hidden": false
+   },
+   {
+    "input": "7\npush 1\npush 2\npush 3\npop\npop\npush 9\npeek\n",
+    "expected_output": "3\n2\n9\n",
+    "is_hidden": true
+   },
+   {
+    "input": "4\npush -4\nsize\npop\nsize\n",
+    "expected_output": "1\n-4\n0\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "queue-implementation",
+  "title": "Queue Implementation",
+  "topic": "queues",
+  "difficulty": "medium",
+  "description": "Implement a FIFO queue and process `q` commands:\n\n- `enqueue x` — add x to the back\n- `dequeue` — remove and print the front element, or `EMPTY`\n- `front` — print the front element, or `EMPTY`\n- `size` — print the number of elements",
+  "input_format": "First line: `q`. Next `q` lines: commands.",
+  "output_format": "One line for every `dequeue`, `front` and `size` command.",
+  "constraints": "1 ≤ q ≤ 10^5",
+  "sample_input": "6\nenqueue 5\nenqueue 8\nfront\ndequeue\nsize\ndequeue\n",
+  "sample_output": "5\n5\n1\n8\n",
+  "test_cases": [
+   {
+    "input": "6\nenqueue 5\nenqueue 8\nfront\ndequeue\nsize\ndequeue\n",
+    "expected_output": "5\n5\n1\n8\n",
+    "is_hidden": false
+   },
+   {
+    "input": "2\ndequeue\nsize\n",
+    "expected_output": "EMPTY\n0\n",
+    "is_hidden": false
+   },
+   {
+    "input": "7\nenqueue 1\nenqueue 2\nenqueue 3\ndequeue\nenqueue 4\nfront\nsize\n",
+    "expected_output": "1\n2\n3\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "recent-counter",
+  "title": "Sliding Window Counter",
+  "topic": "queues",
+  "difficulty": "hard",
+  "description": "You receive `n` request timestamps in increasing order. After each request, print how many requests happened in the last 3000 ms, i.e. in the inclusive range `[t - 3000, t]`.\n\nA queue lets you drop old timestamps efficiently.",
+  "input_format": "First line: `n`. Second line: `n` strictly increasing integers.",
+  "output_format": "`n` space-separated counts.",
+  "constraints": "1 ≤ n ≤ 10^5, 1 ≤ t ≤ 10^9",
+  "sample_input": "4\n1 100 3001 3002\n",
+  "sample_output": "1 2 3 3\n",
+  "test_cases": [
+   {
+    "input": "4\n1 100 3001 3002\n",
+    "expected_output": "1 2 3 3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n5\n",
+    "expected_output": "1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "5\n1 2 3 5000 9000\n",
+    "expected_output": "1 2 3 1 1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "3\n1000 4000 7001\n",
+    "expected_output": "1 2 1\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "tree-traversal",
+  "title": "Binary Search Tree Traversals",
+  "topic": "trees",
+  "difficulty": "hard",
+  "description": "Insert the given values, in order, into an empty binary search tree (ignore duplicates). Then print three lines: the **inorder**, **preorder** and **postorder** traversals, each as space-separated values.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "Three lines: inorder, preorder, postorder.",
+  "constraints": "1 ≤ n ≤ 1000",
+  "sample_input": "5\n50 30 70 20 40\n",
+  "sample_output": "20 30 40 50 70\n50 30 20 40 70\n20 40 30 70 50\n",
+  "test_cases": [
+   {
+    "input": "5\n50 30 70 20 40\n",
+    "expected_output": "20 30 40 50 70\n50 30 20 40 70\n20 40 30 70 50\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n7\n",
+    "expected_output": "7\n7\n7\n",
+    "is_hidden": false
+   },
+   {
+    "input": "4\n1 2 3 4\n",
+    "expected_output": "1 2 3 4\n1 2 3 4\n4 3 2 1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "7\n8 3 10 1 6 14 4\n",
+    "expected_output": "1 3 4 6 8 10 14\n8 3 1 6 4 10 14\n1 4 6 3 14 10 8\n",
+    "is_hidden": true
+   },
+   {
+    "input": "3\n5 5 2\n",
+    "expected_output": "2 5\n5 2\n2 5\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "bst-height",
+  "title": "Height of a Binary Search Tree",
+  "topic": "trees",
+  "difficulty": "medium",
+  "description": "Insert the values into an empty BST (ignore duplicates) and print its height, defined as the number of **nodes** on the longest root-to-leaf path.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "The height.",
+  "constraints": "1 ≤ n ≤ 1000",
+  "sample_input": "5\n50 30 70 20 40\n",
+  "sample_output": "3\n",
+  "test_cases": [
+   {
+    "input": "5\n50 30 70 20 40\n",
+    "expected_output": "3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n7\n",
+    "expected_output": "1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "4\n1 2 3 4\n",
+    "expected_output": "4\n",
+    "is_hidden": true
+   },
+   {
+    "input": "7\n8 3 10 1 6 14 4\n",
+    "expected_output": "4\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "topic": "searching",
+  "difficulty": "easy",
+  "description": "Given a sorted array and a target, print the 0-based index of the target using binary search, or `-1` if it is not present. Values are distinct.",
+  "input_format": "First line: `n target`. Second line: `n` sorted distinct integers.",
+  "output_format": "The index or `-1`.",
+  "constraints": "1 ≤ n ≤ 10^5",
+  "sample_input": "6 7\n1 3 5 7 9 11\n",
+  "sample_output": "3\n",
+  "test_cases": [
+   {
+    "input": "6 7\n1 3 5 7 9 11\n",
+    "expected_output": "3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "5 4\n1 2 3 5 6\n",
+    "expected_output": "-1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1 9\n9\n",
+    "expected_output": "0\n",
+    "is_hidden": true
+   },
+   {
+    "input": "4 -1\n0 1 2 3\n",
+    "expected_output": "-1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "7 13\n1 3 5 7 9 11 13\n",
+    "expected_output": "6\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "first-last-occurrence",
+  "title": "First and Last Occurrence",
+  "topic": "searching",
+  "difficulty": "medium",
+  "description": "Given a sorted array (with duplicates) and a target, print the 0-based index of its first and last occurrence, or `-1 -1` if absent. Aim for O(log n) with two binary searches.",
+  "input_format": "First line: `n target`. Second line: `n` sorted integers.",
+  "output_format": "`first last`",
+  "constraints": "1 ≤ n ≤ 10^5",
+  "sample_input": "6 8\n5 7 7 8 8 10\n",
+  "sample_output": "3 4\n",
+  "test_cases": [
+   {
+    "input": "6 8\n5 7 7 8 8 10\n",
+    "expected_output": "3 4\n",
+    "is_hidden": false
+   },
+   {
+    "input": "6 6\n5 7 7 8 8 10\n",
+    "expected_output": "-1 -1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1 1\n1\n",
+    "expected_output": "0 0\n",
+    "is_hidden": true
+   },
+   {
+    "input": "5 2\n2 2 2 2 2\n",
+    "expected_output": "0 4\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "bubble-sort",
+  "title": "Bubble Sort",
+  "topic": "sorting",
+  "difficulty": "easy",
+  "description": "Sort the array in ascending order by implementing **bubble sort** yourself, then print it. Also print, on a second line, how many swaps bubble sort performed.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "Line 1: sorted array. Line 2: number of swaps.",
+  "constraints": "1 ≤ n ≤ 1000",
+  "sample_input": "5\n5 1 4 2 8\n",
+  "sample_output": "1 2 4 5 8\n4\n",
+  "test_cases": [
+   {
+    "input": "5\n5 1 4 2 8\n",
+    "expected_output": "1 2 4 5 8\n4\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "expected_output": "1 2 3\n0\n",
+    "is_hidden": false
+   },
+   {
+    "input": "4\n4 3 2 1\n",
+    "expected_output": "1 2 3 4\n6\n",
+    "is_hidden": true
+   },
+   {
+    "input": "1\n0\n",
+    "expected_output": "0\n0\n",
+    "is_hidden": true
+   },
+   {
+    "input": "6\n3 -1 3 0 -1 2\n",
+    "expected_output": "-1 -1 0 2 3 3\n8\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "merge-sort-inversions",
+  "title": "Merge Sort & Inversions",
+  "topic": "sorting",
+  "difficulty": "hard",
+  "description": "An inversion is a pair `(i, j)` with `i < j` and `a[i] > a[j]`. Use merge sort to sort the array **and** count inversions in O(n log n).\n\nPrint the sorted array, then the count.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "Line 1: sorted array. Line 2: inversion count.",
+  "constraints": "1 ≤ n ≤ 10^5",
+  "sample_input": "5\n2 4 1 3 5\n",
+  "sample_output": "1 2 3 4 5\n3\n",
+  "test_cases": [
+   {
+    "input": "5\n2 4 1 3 5\n",
+    "expected_output": "1 2 3 4 5\n3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3\n1 2 3\n",
+    "expected_output": "1 2 3\n0\n",
+    "is_hidden": false
+   },
+   {
+    "input": "4\n4 3 2 1\n",
+    "expected_output": "1 2 3 4\n6\n",
+    "is_hidden": true
+   },
+   {
+    "input": "6\n5 5 1 1 3 2\n",
+    "expected_output": "1 1 2 3 5 5\n9\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "topic": "complexity",
+  "difficulty": "medium",
+  "description": "Find two different indices `i < j` such that `a[i] + a[j] = target` and print them (0-based). Exactly one valid pair exists.\n\nA nested loop is O(n²). Can you do O(n) with a hash map?",
+  "input_format": "First line: `n target`. Second line: `n` integers.",
+  "output_format": "`i j`",
+  "constraints": "2 ≤ n ≤ 10^5",
+  "sample_input": "4 9\n2 7 11 15\n",
+  "sample_output": "0 1\n",
+  "test_cases": [
+   {
+    "input": "4 9\n2 7 11 15\n",
+    "expected_output": "0 1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "3 6\n3 2 4\n",
+    "expected_output": "1 2\n",
+    "is_hidden": false
+   },
+   {
+    "input": "2 6\n3 3\n",
+    "expected_output": "0 1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "5 0\n-3 4 3 90 1\n",
+    "expected_output": "0 2\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "max-subarray",
+  "title": "Maximum Subarray Sum",
+  "topic": "problem-solving",
+  "difficulty": "hard",
+  "description": "Find the largest possible sum of a non-empty contiguous subarray.\n\nKadane's algorithm solves this in O(n): track the best sum ending at each position.",
+  "input_format": "First line: `n`. Second line: `n` integers.",
+  "output_format": "The maximum subarray sum.",
+  "constraints": "1 ≤ n ≤ 10^5, -10^4 ≤ values ≤ 10^4",
+  "sample_input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+  "sample_output": "6\n",
+  "test_cases": [
+   {
+    "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+    "expected_output": "6\n",
+    "is_hidden": false
+   },
+   {
+    "input": "1\n-5\n",
+    "expected_output": "-5\n",
+    "is_hidden": false
+   },
+   {
+    "input": "5\n5 4 -1 7 8\n",
+    "expected_output": "23\n",
+    "is_hidden": true
+   },
+   {
+    "input": "3\n-3 -2 -1\n",
+    "expected_output": "-1\n",
+    "is_hidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-unique-substring",
+  "title": "Longest Substring Without Repeats",
+  "topic": "problem-solving",
+  "difficulty": "hard",
+  "description": "Print the length of the longest substring that contains no repeated characters.\n\nHint: the sliding-window pattern with a set or last-seen map.",
+  "input_format": "One line containing a string (no spaces).",
+  "output_format": "The length.",
+  "constraints": "1 ≤ length ≤ 10^5",
+  "sample_input": "abcabcbb\n",
+  "sample_output": "3\n",
+  "test_cases": [
+   {
+    "input": "abcabcbb\n",
+    "expected_output": "3\n",
+    "is_hidden": false
+   },
+   {
+    "input": "bbbbb\n",
+    "expected_output": "1\n",
+    "is_hidden": false
+   },
+   {
+    "input": "pwwkew\n",
+    "expected_output": "3\n",
+    "is_hidden": true
+   },
+   {
+    "input": "a\n",
+    "expected_output": "1\n",
+    "is_hidden": true
+   },
+   {
+    "input": "dvdf\n",
+    "expected_output": "3\n",
+    "is_hidden": true
+   },
+   {
+    "input": "abcdefg\n",
+    "expected_output": "7\n",
+    "is_hidden": true
+   }
+  ]
+ }
+]
