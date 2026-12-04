@@ -73,7 +73,7 @@ function Notifications() {
     Promise.allSettled([systemApi.health(), learningApi.recommendations()]).then(([h, r]) => {
       const list = []
       if (h.status === 'fulfilled') {
-        if (!h.value.ai_configured) list.push({ id: 'ai', title: 'AI mentor not configured', body: 'Set GROQ_API_KEY in backend/.env to enable hints and explanations.', tone: 'warning' })
+        if (!h.value.ai_configured) list.push({ id: 'ai', title: 'AI mentor not configured', body: 'Start Ollama (ollama serve) and set OLLAMA_MODEL in backend/.env.', tone: 'warning' })
         if (!h.value.sandbox_available) list.push({ id: 'sb', title: 'Code execution unavailable', body: `${h.value.sandbox}. Static analysis still works.`, tone: 'warning' })
       }
       if (r.status === 'fulfilled') {

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.core.security import get_current_user, hash_password, verify_password
-from app.models import User
+from app.models import User, utcnow
 from app.schemas import PasswordChange, ProfileUpdate, UserOut
 
 router = APIRouter(prefix="/profile", tags=["profile"])
@@ -29,4 +29,5 @@ def change_password(body: PasswordChange, user: User = Depends(get_current_user)
     if not verify_password(body.current_password, user.hashed_password):
         raise AppError(400, "WRONG_PASSWORD", "Your current password is incorrect.")
     user.hashed_password = hash_password(body.new_password)
+    user.password_changed_at = utcnow()  # invalidates tokens issued before now
     db.commit()

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
+import ErrorBoundary from './components/ErrorBoundary'
 import { PageLoader } from './components/ui'
 import { useAuth } from './lib/auth'
 import Analytics from './pages/Analytics'
@@ -34,8 +35,10 @@ function GuestOnly({ children }) {
 }
 
 export default function App() {
+  const location = useLocation()
   return (
-    <Routes>
+    <ErrorBoundary resetKey={location.pathname}>
+      <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
       <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
@@ -57,5 +60,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </ErrorBoundary>
   )
 }

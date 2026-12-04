@@ -4,7 +4,7 @@ import tempfile
 
 _db = pathlib.Path(tempfile.mkdtemp()) / "test.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{_db}"
-os.environ["GROQ_API_KEY"] = ""
+os.environ["OLLAMA_BASE_URL"] = ""
 os.environ["SECRET_KEY"] = "test-secret"
 os.environ["ADMIN_EMAILS"] = "admin@example.com"
 os.environ.setdefault("RATE_LIMIT_AI_PER_MIN", "1000")

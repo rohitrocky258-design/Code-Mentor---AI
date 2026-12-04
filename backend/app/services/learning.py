@@ -71,6 +71,8 @@ def record_submission_progress(db: Session, user: User, problem: Problem, accept
     tp.attempts += 1
     if accepted:
         tp.successful_attempts += 1
+    else:
+        tp.errors_count = (tp.errors_count or 0) + 1
     db.flush()
     solved = db.execute(
         select(func.count(func.distinct(Submission.problem_id))).join(Problem).where(
@@ -79,6 +81,19 @@ def record_submission_progress(db: Session, user: User, problem: Problem, accept
     tp.problems_solved = solved
     total = _problem_counts(db).get(problem.topic, 0)
     tp.mastery_score = compute_mastery(tp.attempts, tp.successful_attempts, solved, total)
+    tp.updated_at = utcnow()
+    return tp
+
+
+def record_hint_usage(db: Session, user: User, problem: Problem) -> TopicProgress:
+    """Increment the per-topic hint counter when a hint is served for a problem."""
+    tp = db.execute(select(TopicProgress).where(TopicProgress.user_id == user.id,
+                                                TopicProgress.topic == problem.topic)).scalar_one_or_none()
+    if tp is None:
+        tp = TopicProgress(user_id=user.id, topic=problem.topic, attempts=0, successful_attempts=0,
+                           problems_solved=0, hints_used=0, errors_count=0, mastery_score=0.0)
+        db.add(tp)
+    tp.hints_used = (tp.hints_used or 0) + 1
     tp.updated_at = utcnow()
     return tp
 
@@ -94,6 +109,8 @@ def topic_states(db: Session, user: User) -> list[dict]:
         attempts = tp.attempts if tp else 0
         solved = tp.problems_solved if tp else 0
         mastery = tp.mastery_score if tp else 0.0
+        hints_used = (tp.hints_used or 0) if tp else 0
+        errors_count = (tp.errors_count or 0) if tp else 0
         need = required_solves(total)
         completed = total > 0 and solved >= need and mastery >= COMPLETION_MASTERY
         status = "completed" if completed else ("in_progress" if attempts > 0 else "not_started")
@@ -101,6 +118,7 @@ def topic_states(db: Session, user: User) -> list[dict]:
             "topic": slug, "name": topic_name(slug), "level": TOPIC_LEVEL[slug],
             "attempts": attempts, "successful_attempts": tp.successful_attempts if tp else 0,
             "problems_solved": solved, "problems_total": total, "required_to_complete": need,
+            "hints_used": hints_used, "errors_count": errors_count,
             "mastery_score": mastery,
             "accuracy": round(100 * tp.successful_attempts / tp.attempts, 1) if tp and tp.attempts else None,
             "status": status,
@@ -132,6 +150,15 @@ def recommendations(db: Session, user: User, limit: int = 4) -> list[dict]:
                      "reason": f"Solve {max(0, s['required_to_complete'] - s['problems_solved'])} more problem(s) "
                                f"to complete this topic."})
 
+    # Spaced-repetition: problems solved long ago that are due for review.
+    due = due_for_review(db, user.id)
+    if due:
+        p = due[0]
+        recs.append({"type": "review", "topic": p.topic, "topic_name": topic_name(p.topic),
+                     "title": f"Revisit {p.title}",
+                     "reason": "You solved this a while ago — a quick redo keeps it fresh (spaced repetition).",
+                     "problem_id": p.id, "problem_title": p.title, "difficulty": p.difficulty})
+
     nxt = next((s for s in states if s["status"] == "not_started" and s["problems_total"] > 0), None)
     if nxt:
         blocking = [w["name"] for w in weak if w["level"] < nxt["level"]]
@@ -147,8 +174,12 @@ def recommendations(db: Session, user: User, limit: int = 4) -> list[dict]:
 
     # attach a concrete unsolved problem for each recommendation
     for r in recs:
-        p = db.execute(select(Problem).where(Problem.topic == r["topic"], Problem.id.not_in(solved or {-1}))
-                       .order_by(Problem.difficulty.desc() if r["type"] == "continue" else Problem.id)).scalars().first()
+        if r.get("problem_id"):
+            continue
+        q = select(Problem).where(Problem.topic == r["topic"])
+        if solved:
+            q = q.where(Problem.id.not_in(solved))
+        p = db.execute(q.order_by(Problem.difficulty.desc() if r["type"] == "continue" else Problem.id)).scalars().first()
         if p is not None:
             r["problem_id"], r["problem_title"], r["difficulty"] = p.id, p.title, p.difficulty
     seen, unique = set(), []
@@ -156,7 +187,61 @@ def recommendations(db: Session, user: User, limit: int = 4) -> list[dict]:
         if r["topic"] not in seen:
             seen.add(r["topic"])
             unique.append(r)
+    # attach the student's dominant weakness pattern to the message
+    weakness = classify_weakness(db, user.id)
     return unique[:limit]
+
+
+# ---------------------------------------------------------------- weakness analysis
+
+# Maps a failing-test signature to a human weakness pattern.
+WEAKNESS_RULES = [
+    ("edge_case", ("hidden", "boundary", "empty", "zero", "negative")),
+    ("off_by_one", ("off by one", "index", "out of range", "last element")),
+    ("complexity", ("timeout", "time limit", "too slow")),
+]
+
+
+def classify_weakness(db: Session, user_id: int) -> dict | None:
+    """Look at the student's failed submissions and infer their dominant weakness pattern."""
+    rows = db.execute(select(Submission).where(
+        Submission.user_id == user_id, Submission.execution_status != "accepted",
+        Submission.execution_status != "unavailable")).scalars().all()
+    if not rows:
+        return None
+    counts: dict[str, int] = defaultdict(int)
+    for s in rows:
+        status = s.execution_status
+        if status in ("timeout",):
+            counts["complexity"] += 1
+        elif status in ("runtime_error", "compile_error"):
+            counts["syntax_and_runtime"] += 1
+        elif status == "wrong_answer":
+            # hidden-test failures usually mean missed edge cases
+            res = s.results or {}
+            hidden_fail = any(r.get("hidden") and not r.get("passed") for r in res.get("results", []))
+            counts["edge_case" if hidden_fail else "logic"] += 1
+    if not counts:
+        return None
+    top, n = max(counts.items(), key=lambda kv: kv[1])
+    total = sum(counts.values())
+    return {"pattern": top, "occurrences": n, "share": round(100 * n / total, 1)}
+
+
+def due_for_review(db: Session, user_id: int, days: int = 14) -> list[Problem]:
+    """Problems the user solved more than `days` ago (spaced repetition candidates)."""
+    cutoff = utcnow() - timedelta(days=days)
+    rows = db.execute(
+        select(Submission.problem_id, func.max(Submission.created_at))
+        .where(Submission.user_id == user_id, Submission.execution_status == "accepted")
+        .group_by(Submission.problem_id)
+        .having(func.max(Submission.created_at) < cutoff)
+        .order_by(func.max(Submission.created_at))
+    ).all()
+    ids = [r[0] for r in rows]
+    if not ids:
+        return []
+    return list(db.execute(select(Problem).where(Problem.id.in_(ids))).scalars())
 
 
 def recommendation_message(recs: list[dict]) -> str:

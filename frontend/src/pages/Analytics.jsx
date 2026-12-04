@@ -43,11 +43,12 @@ export default function Analytics() {
   const tiles = [
     ['Problems solved', p.problems_solved], ['Submissions', p.total_submissions],
     ['Test success rate', data.test_success_rate === null ? '—' : `${Math.round(data.test_success_rate)}%`], ['Learning progress', `${Math.round(p.overall_progress)}%`],
+    ['Hints used', data.hints_used_total ?? 0], ['Errors made', data.errors_total ?? 0],
   ]
   return (
     <div className="space-y-6">
       {header}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {tiles.map(([l, v]) => <Card key={l} className="p-4"><p className="text-xs text-muted">{l}</p><p className="mt-1.5 text-2xl font-semibold tabular-nums">{v}</p></Card>)}
       </div>
       <div className="grid gap-6 xl:grid-cols-2">
@@ -68,6 +69,19 @@ export default function Analytics() {
               </tbody>
             </table>
           </div>
+        </div>
+      </Card>
+      <Card>
+        <CardHeader title="Hints & errors by topic" subtitle="How often you asked for hints and hit errors, per topic" />
+        <div className="overflow-x-auto p-4">
+          {data.topic_hints?.length ? (
+            <table className="w-full text-left text-xs">
+              <thead className="text-muted"><tr><th className="py-1.5 font-medium">Topic</th><th className="font-medium">Hints</th><th className="font-medium">Errors</th><th className="font-medium">Attempts</th></tr></thead>
+              <tbody className="divide-y divide-line">
+                {data.topic_hints.map((t) => <tr key={t.topic}><td className="py-1.5">{t.name}</td><td className="tabular-nums">{t.hints_used}</td><td className="tabular-nums">{t.errors}</td><td className="tabular-nums">{t.attempts}</td></tr>)}
+              </tbody>
+            </table>
+          ) : <p className="text-xs text-muted">No hints or errors logged yet.</p>}
         </div>
       </Card>
       <div className="grid gap-6 lg:grid-cols-3">

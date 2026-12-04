@@ -12,10 +12,11 @@ from app.core.rate_limit import ai_rate_limit
 from app.core.security import get_current_user
 from app.models import LearningActivity, MentorMessage, MentorSession, Problem, User, utcnow
 from app.schemas import (
-    DebugRequest, ExplainRequest, MentorRequest, MentorResponse, MentorSessionDetail, MentorSessionOut,
-    SessionCreate,
+    DebugRequest, ExplainRequest, InjectBugRequest, MentorRequest, MentorResponse, MentorSessionDetail, MentorSessionOut,
+    ReviewRequest, SessionCreate, TraceRequest,
 )
 from app.services import ai, analysis, sandbox
+from app.services.learning import record_hint_usage
 
 router = APIRouter(prefix="/mentor", tags=["mentor"])
 
@@ -108,6 +109,11 @@ def mentor(body: MentorRequest, user: User = Depends(ai_rate_limit), db: Session
         diagnostics=[d.model_dump() for d in body.diagnostics],
         execution=body.execution.model_dump() if body.execution else None,
         previous_hints=_previous_hints(s, body.previous_hints))
+
+    # Log hint usage per topic (only when a hint is actually served for a real problem).
+    if body.action in ("hint", "next_hint") and problem is not None:
+        record_hint_usage(db, user, problem)
+
     reply = ai.mentor_reply(level=user.learning_level, mode=body.action, hint_level=level,
                             question=body.question, context=context, history=_history(s))
 
@@ -128,7 +134,7 @@ def mentor(body: MentorRequest, user: User = Depends(ai_rate_limit), db: Session
     db.commit()
     return MentorResponse(session_id=s.id, message_id=msg.id, response=reply.response, hint_level=stored_level,
                           mode=body.action, explanation=reply.explanation,
-                          next_suggested_action=reply.next_suggested_action, model=settings.GROQ_MODEL)
+                          next_suggested_action=reply.next_suggested_action, model=settings.OLLAMA_MODEL)
 
 
 @router.post("/explain")
@@ -150,7 +156,7 @@ def explain(body: ExplainRequest, user: User = Depends(ai_rate_limit), db: Sessi
         session_id = s.id
     db.add(LearningActivity(user_id=user.id, activity_type="mentor", detail="explain"))
     db.commit()
-    return {**reply.model_dump(), "session_id": session_id, "focus": body.focus, "model": settings.GROQ_MODEL}
+    return {**reply.model_dump(), "session_id": session_id, "focus": body.focus, "model": settings.OLLAMA_MODEL}
 
 
 @router.post("/debug")
@@ -214,16 +220,88 @@ def debug(body: DebugRequest, user: User = Depends(ai_rate_limit), db: Session =
     db.add(LearningActivity(user_id=user.id, activity_type="debug", detail=body.language))
     db.commit()
     return {"actual_diagnostics": actual, "evidence": evidence, "execution_context": execution,
-            "ai": ai_result, "ai_error": ai_error, "model": settings.GROQ_MODEL}
+            "ai": ai_result, "ai_error": ai_error, "model": settings.OLLAMA_MODEL}
+
+
+@router.post("/review")
+def review(body: ReviewRequest, user: User = Depends(ai_rate_limit), db: Session = Depends(get_db)):
+    """Interviewer-style review of the student's own solution."""
+    problem_ctx, problem = _problem_dict(db, body.problem_id, None)
+    context = ai.build_context(language=body.language, code=body.code, problem=problem_ctx, diagnostics=None,
+                               execution=body.execution.model_dump() if body.execution else None, previous_hints=None)
+    result = ai.review(level=user.learning_level, context=context, question=body.question).model_dump()
+    session_id = body.session_id
+    if session_id is not None:
+        s = _ensure_session(db, user, session_id, language=body.language, problem=problem, title_hint="")
+        db.add(MentorMessage(session_id=s.id, role="user", content="🧑‍💼 Review my solution", meta={"action": "review"}))
+        lines = [result["summary"]]
+        if result.get("strengths"):
+            lines.append("**Strengths:**\n" + "\n".join(f"- {x}" for x in result["strengths"]))
+        if result.get("concerns"):
+            lines.append("**Concerns:**\n" + "\n".join(f"- {x}" for x in result["concerns"]))
+        lines.append(f"**Complexity:** {result.get('complexity', '')}")
+        lines.append(f"**Follow-up:** {result.get('interview_question', '')}")
+        lines.append(f"**Understanding check:** {result.get('understanding_check', '')}")
+        db.add(MentorMessage(session_id=s.id, role="assistant", content="\n\n".join(lines),
+                             meta={"mode": "review", "review": result}))
+        s.updated_at = utcnow()
+        session_id = s.id
+    db.add(LearningActivity(user_id=user.id, activity_type="mentor", detail="review"))
+    db.commit()
+    return {**result, "session_id": session_id}
+
+
+@router.post("/inject-bug")
+def inject_bug(body: InjectBugRequest, user: User = Depends(ai_rate_limit), db: Session = Depends(get_db)):
+    """Reverse-debugging: AI injects one subtle bug into the student's working code."""
+    problem_ctx, problem = _problem_dict(db, body.problem_id, None)
+    context = ai.build_context(language=body.language, code=body.code, problem=problem_ctx, diagnostics=None,
+                               execution=None, previous_hints=None)
+    result = ai.inject_bug(level=user.learning_level, context=context, question=body.question).model_dump()
+    session_id = body.session_id
+    if session_id is not None:
+        s = _ensure_session(db, user, session_id, language=body.language, problem=problem, title_hint="")
+        db.add(MentorMessage(session_id=s.id, role="user", content="🐞 Inject a bug for me to fix", meta={"action": "inject_bug"}))
+        db.add(MentorMessage(session_id=s.id, role="assistant",
+                             content=f"**Bug category:** {result['category']}\n\n{result['bug_hint']}",
+                             meta={"mode": "inject_bug", "inject": result}))
+        s.updated_at = utcnow()
+        session_id = s.id
+    db.add(LearningActivity(user_id=user.id, activity_type="mentor", detail="inject_bug"))
+    db.commit()
+    return {**result, "session_id": session_id}
+
+
+@router.post("/trace")
+def trace(body: TraceRequest, user: User = Depends(ai_rate_limit), db: Session = Depends(get_db)):
+    """Step-by-step execution trace of the student's code."""
+    problem_ctx, problem = _problem_dict(db, body.problem_id, None)
+    context = ai.build_context(language=body.language, code=body.code, problem=problem_ctx, diagnostics=None,
+                               execution=None, previous_hints=None)
+    result = ai.trace(level=user.learning_level, context=context, question=body.question).model_dump()
+    session_id = body.session_id
+    if session_id is not None:
+        s = _ensure_session(db, user, session_id, language=body.language, problem=problem, title_hint="")
+        db.add(MentorMessage(session_id=s.id, role="user", content="🔎 Trace my code", meta={"action": "trace"}))
+        lines = [f"{i + 1}. Ln {st.get('line') or '?'}: {st['description']} → `{st['state']}`"
+                 for i, st in enumerate(result["steps"])]
+        lines.append(f"**Final output:** `{result['final_output']}`")
+        db.add(MentorMessage(session_id=s.id, role="assistant", content="\n".join(lines),
+                             meta={"mode": "trace", "trace": result}))
+        s.updated_at = utcnow()
+        session_id = s.id
+    db.add(LearningActivity(user_id=user.id, activity_type="mentor", detail="trace"))
+    db.commit()
+    return {**result, "session_id": session_id}
 
 
 # ---------------------------------------------------------------- sessions
 
 @router.get("/status")
 def mentor_status(_: User = Depends(get_current_user)):
-    return {"configured": settings.ai_configured, "model": settings.GROQ_MODEL,
+    return {"configured": settings.ai_configured, "model": settings.OLLAMA_MODEL,
             "message": None if settings.ai_configured else
-            "AI mentor is not configured. Set GROQ_API_KEY in backend/.env and restart the backend."}
+            "AI mentor is not configured. Set OLLAMA_BASE_URL in backend/.env and restart the backend."}
 
 
 @router.get("/sessions", response_model=list[MentorSessionOut])

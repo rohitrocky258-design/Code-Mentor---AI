@@ -300,13 +300,9 @@ def _run_container(image: str, cmd: tuple[str, ...], src_dir: str, build_dir: st
         t_out.join(timeout=5)
         t_err.join(timeout=5)
         elapsed_ms = int((time.monotonic() - start) * 1000)
-        oom = False
-        try:
-            r = subprocess.run(["docker", "inspect", "-f", "{{.State.OOMKilled}}", name],
-                               capture_output=True, text=True, timeout=10, check=False)
-            oom = r.stdout.strip() == "true"
-        except subprocess.TimeoutExpired:
-            pass
+        # Exit code 137 = 128 + SIGKILL(9): the kernel OOM-killer (or our output-cap kill).
+        # Detecting OOM this way avoids an extra `docker inspect` round-trip on every run.
+        oom = proc.returncode == 137
         return {
             "exit_code": proc.returncode,
             "stdout": b"".join(out_chunks).decode("utf-8", errors="replace"),

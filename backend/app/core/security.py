@@ -53,6 +53,12 @@ def get_token_payload(
     payload = decode_token(creds.credentials)
     if db.get(RevokedToken, payload.get("jti", "")):
         raise AppError(401, "TOKEN_REVOKED", "This session has been logged out.")
+    # Invalidate tokens issued before the user's last password change.
+    user = db.get(User, int(payload.get("sub", 0) or 0))
+    if user is not None and user.password_changed_at is not None:
+        iat = payload.get("iat")
+        if iat is None or datetime.fromtimestamp(iat, tz=timezone.utc).replace(tzinfo=None) < user.password_changed_at:
+            raise AppError(401, "TOKEN_REVOKED", "This session has been logged out. Please log in again.")
     return payload
 
 

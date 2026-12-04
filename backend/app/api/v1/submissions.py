@@ -58,9 +58,16 @@ def create_submission(body: SubmissionCreate, user: User = Depends(exec_rate_lim
     except ValueError as exc:
         raise AppError(400, "INVALID_INPUT", str(exc)) from exc
 
+    # Never persist hidden test inputs/outputs — only their pass/fail is stored.
+    stored_results = {**result, "results": [
+        {**r, "input": None, "expected_output": None, "actual_output": None, "stderr": None}
+        if r.get("hidden") else r
+        for r in result.get("results", [])
+    ]}
+
     s = Submission(user_id=user.id, problem_id=p.id, language=body.language, source_code=body.code,
                    execution_status=result["status"], tests_passed=result["passed"], tests_total=result["total"],
-                   results=result)
+                   results=stored_results)
     db.add(s)
     progress = None
     if result["executed"]:

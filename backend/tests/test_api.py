@@ -137,7 +137,7 @@ def test_solution_requires_confirmation(client, auth):
 def fake_ai(monkeypatch):
     calls = []
 
-    def fake_call(system, messages, tool):
+    def fake_call(system, messages, tool, **kwargs):
         calls.append({"system": system, "messages": messages, "tool": tool["name"]})
         if tool["name"] == "debug_report":
             return {"summary": "One error.", "next_suggested_action": "Fix it",
@@ -149,8 +149,13 @@ def fake_ai(monkeypatch):
         return {"response": f"reply {len(calls)}", "explanation": "e", "next_suggested_action": "n",
                 "contains_full_solution": False}
 
-    monkeypatch.setattr(settings, "GROQ_API_KEY", "sk-test")
+    def fake_text(system, messages, **kwargs):
+        calls.append({"system": system, "messages": messages, "tool": "mentor_reply"})
+        return "FULL SOLUTION CODE"
+
+    monkeypatch.setattr(settings, "OLLAMA_BASE_URL", "sk-test")
     monkeypatch.setattr(ai, "_call_tool", fake_call)
+    monkeypatch.setattr(ai, "_call_text", fake_text)
     return calls
 
 
@@ -174,8 +179,8 @@ def test_progressive_hints(client, auth, fake_ai):
 
 
 def test_hint_leak_guard(client, auth, monkeypatch):
-    monkeypatch.setattr(settings, "GROQ_API_KEY", "sk-test")
-    monkeypatch.setattr(ai, "_call_tool", lambda *a: {"response": "full code", "explanation": "",
+    monkeypatch.setattr(settings, "OLLAMA_BASE_URL", "sk-test")
+    monkeypatch.setattr(ai, "_call_tool", lambda *a, **k: {"response": "full code", "explanation": "",
                                                       "next_suggested_action": "", "contains_full_solution": True})
     r = client.post(f"{API}/mentor", headers=auth, json={"action": "hint", "code": "", "problem_id": 1}).json()
     assert "full code" not in r["response"]

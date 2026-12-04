@@ -229,6 +229,31 @@ class DebugRequest(BaseModel):
     collect_diagnostics: bool = True
 
 
+class ReviewRequest(BaseModel):
+    code: str = Field(min_length=1, max_length=MAX_CODE)
+    language: Language
+    problem_id: int | None = None
+    session_id: int | None = None
+    question: str = Field(default="", max_length=2000)
+    execution: ExecutionContext | None = None
+
+
+class InjectBugRequest(BaseModel):
+    code: str = Field(min_length=1, max_length=MAX_CODE)
+    language: Language
+    problem_id: int | None = None
+    session_id: int | None = None
+    question: str = Field(default="", max_length=2000)
+
+
+class TraceRequest(BaseModel):
+    code: str = Field(min_length=1, max_length=MAX_CODE)
+    language: Language
+    problem_id: int | None = None
+    session_id: int | None = None
+    question: str = Field(default="", max_length=2000)
+
+
 class MentorMessageOut(ORM):
     id: int
     role: str

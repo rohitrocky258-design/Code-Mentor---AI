@@ -1,5 +1,6 @@
 import {
-  AlertTriangle, Bot, Bug, ChevronDown, Lightbulb, Lock, MessageSquareText, Send, SkipForward, Sparkles, Trash2, X,
+  AlertTriangle, Bot, Bug, ChevronDown, Lightbulb, Lock, MessageSquareText, ScanSearch, Send, SkipForward,
+  Sparkles, Trash2, UserCheck, X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Markdown from '../Markdown'
@@ -75,7 +76,7 @@ function Message({ m }) {
 
 export default function MentorPanel({
   messages, busy, hintLevel, aiStatus, hasProblem, onHint, onNextHint, onSolution, onExplain, onExplainError, onDebug,
-  onSend, onClear, onClose,
+  onSend, onClear, onClose, onReview, onInjectBug, onTrace,
 }) {
   const [text, setText] = useState('')
   const [confirm, setConfirm] = useState(false)
@@ -126,6 +127,9 @@ export default function MentorPanel({
         </div>
         <Button size="xs" icon={AlertTriangle} onClick={onExplainError} disabled={busy}>Explain Error</Button>
         <Button size="xs" icon={Bug} onClick={() => onDebug()} disabled={busy}>Debug</Button>
+        <Button size="xs" icon={UserCheck} onClick={() => onReview?.()} disabled={busy || !onReview} title="Interviewer-style review of your solution">Review</Button>
+        <Button size="xs" icon={Bug} onClick={() => onInjectBug?.()} disabled={busy || !onInjectBug} title="AI injects a subtle bug for you to fix">Inject Bug</Button>
+        <Button size="xs" icon={ScanSearch} onClick={() => onTrace?.()} disabled={busy || !onTrace} title="Step-by-step execution trace">Trace</Button>
       </div>
 
       <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">

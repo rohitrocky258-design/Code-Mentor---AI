@@ -1,6 +1,6 @@
 import Editor from '@monaco-editor/react'
 import {
-  Bot, Copy, FlaskConical, PanelLeft, Play, RotateCcw, Save, ScanSearch, Send, ShieldAlert, ShieldCheck, WandSparkles,
+  Bot, Copy, FlaskConical, MonitorPlay, PanelLeft, Play, RotateCcw, Save, ScanSearch, Send, ShieldAlert, ShieldCheck, WandSparkles,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
@@ -8,6 +8,7 @@ import { useSearchParams } from 'react-router-dom'
 import BottomPanel from '../components/workspace/BottomPanel'
 import LeftPanel from '../components/workspace/LeftPanel'
 import MentorPanel from '../components/workspace/MentorPanel'
+import Visualizer from '../components/workspace/Visualizer'
 import { Button, Modal, Input, Tabs, cx } from '../components/ui'
 import {
   analysisApi, apiError, dashboardApi, executionApi, mentorApi, problemsApi, snippetsApi, submissionsApi, systemApi,
@@ -84,6 +85,8 @@ export default function Workspace({ mode = 'mentor' }) {
   const [mobileView, setMobileView] = useState('code')
   const [saveOpen, setSaveOpen] = useState(false)
   const [snippetTitle, setSnippetTitle] = useState('')
+  const [visOpen, setVisOpen] = useState(false)
+  const [visual, setVisual] = useState(null)
 
   const editorRef = useRef(null)
   const lastEditRef = useRef(0)
@@ -178,12 +181,21 @@ export default function Workspace({ mode = 'mentor' }) {
   }])
 
   const jumpTo = (line, column) => {
-    const ed = editorRef.current
-    if (!ed) return
-    ed.revealLineInCenter(line)
-    ed.setPosition({ lineNumber: line, column: column || 1 })
-    ed.focus()
-    if (!isDesktop) setMobileView('code')
+    const doJump = () => {
+      const ed = editorRef.current
+      if (!ed || !line) return
+      ed.setPosition({ lineNumber: line, column: column || 1 })
+      ed.revealLineInCenter(line)
+      ed.focus()
+    }
+    // On mobile the editor is hidden (display:none) unless the Code tab is active,
+    // and a hidden Monaco can't take focus/cursor — switch first, then jump.
+    if (!isDesktop && mobileView !== 'code') {
+      setMobileView('code')
+      setTimeout(doJump, 80)
+    } else {
+      doJump()
+    }
   }
 
   const showBottom = (tab) => { setBottomTab(tab); setBottomCollapsed(false); if (!isDesktop) setMobileView('output') }
@@ -227,7 +239,13 @@ export default function Workspace({ mode = 'mentor' }) {
   }
 
   const doSubmit = async () => {
-    if (!problem) return
+    if (!problem) {
+      toast('Pick a practice problem first — Submit needs test cases to grade your code.')
+      setLeftTab('browse')
+      setShowLeft(true)
+      if (!isDesktop) setMobileView('problem')
+      return
+    }
     setBusyAction('submit')
     try {
       const s = await submissionsApi.create({ code, language, problem_id: problem.id })
@@ -365,6 +383,64 @@ export default function Workspace({ mode = 'mentor' }) {
     } else debug('Explain this error in simple terms and tell me why it happened.')
   }
 
+  const review = async () => {
+    openMentor()
+    setMessages((m) => [...m, { id: mid(), role: 'user', content: '🧑‍💼 Review my solution' }])
+    setMentorBusy(true)
+    try {
+      const sid = await ensureSession()
+      const ctx = mentorContext()
+      const r = await mentorApi.review({ code, language, problem_id: ctx.problem_id, session_id: sid, execution: ctx.execution })
+      const lines = [r.summary]
+      if (r.strengths?.length) lines.push('**Strengths:**\n' + r.strengths.map((x) => `- ${x}`).join('\n'))
+      if (r.concerns?.length) lines.push('**Concerns:**\n' + r.concerns.map((x) => `- ${x}`).join('\n'))
+      lines.push(`**Complexity:** ${r.complexity}`)
+      lines.push(`**Follow-up:** ${r.interview_question}`)
+      lines.push(`**Understanding check:** ${r.understanding_check}`)
+      setMessages((m) => [...m, { id: mid(), role: 'assistant', content: lines.join('\n\n'), meta: { mode: 'review' } }])
+    } catch (e) { pushError(e) } finally { setMentorBusy(false) }
+  }
+
+  const injectBug = async () => {
+    openMentor()
+    setMessages((m) => [...m, { id: mid(), role: 'user', content: '🐞 Inject a bug for me to fix' }])
+    setMentorBusy(true)
+    try {
+      const sid = await ensureSession()
+      const ctx = mentorContext()
+      const r = await mentorApi.injectBug({ code, language, problem_id: ctx.problem_id, session_id: sid })
+      setMessages((m) => [...m, { id: mid(), role: 'assistant',
+        content: `**Bug category:** ${r.category}\n\n${r.bug_hint}\n\n\`\`\`${language}\n${r.buggy_code}\n\`\`\``,
+        meta: { mode: 'inject_bug' } }])
+      toast('A subtle bug was injected — find and fix it, then run the tests.')
+    } catch (e) { pushError(e) } finally { setMentorBusy(false) }
+  }
+
+  const traceCode = async () => {
+    openMentor()
+    setMessages((m) => [...m, { id: mid(), role: 'user', content: '🔎 Trace my code' }])
+    setMentorBusy(true)
+    try {
+      const sid = await ensureSession()
+      const ctx = mentorContext()
+      const r = await mentorApi.trace({ code, language, problem_id: ctx.problem_id, session_id: sid })
+      const lines = r.steps.map((st, i) => `${i + 1}. Ln ${st.line || '?'}: ${st.description} → \`${st.state}\``)
+      lines.push(`**Final output:** \`${r.final_output}\``)
+      setMessages((m) => [...m, { id: mid(), role: 'assistant', content: lines.join('\n'), meta: { mode: 'trace' } }])
+    } catch (e) { pushError(e) } finally { setMentorBusy(false) }
+  }
+
+  const visualize = async () => {
+    setBusyAction('visual')
+    try {
+      const sid = await ensureSession()
+      const ctx = mentorContext()
+      const r = await mentorApi.trace({ code, language, problem_id: ctx.problem_id, session_id: sid })
+      setVisual({ steps: r.steps || [], final_output: r.final_output || '' })
+      setVisOpen(true)
+    } catch (e) { pushError(e) } finally { setBusyAction(null) }
+  }
+
   const clearConversation = async () => {
     if (sessionId) { try { await mentorApi.clearSession(sessionId) } catch (e) { toast.error(apiError(e).message); return } }
     setMessages([]); setHintLevel(0)
@@ -414,7 +490,8 @@ export default function Workspace({ mode = 'mentor' }) {
         <Button size="sm" icon={ScanSearch} onClick={doAnalyze} loading={busyAction === 'analyze'} disabled={!!busyAction}>Analyze</Button>
         <Button size="sm" icon={Play} onClick={doRun} loading={busyAction === 'run'} disabled={!!busyAction}>Run</Button>
         {problem && <Button size="sm" icon={FlaskConical} onClick={doRunTests} loading={busyAction === 'tests'} disabled={!!busyAction}>Tests</Button>}
-        {problem && <Button size="sm" variant="primary" icon={Send} onClick={doSubmit} loading={busyAction === 'submit'} disabled={!!busyAction}>Submit</Button>}
+        {problem && <Button size="sm" icon={MonitorPlay} onClick={visualize} loading={busyAction === 'visual'} disabled={!!busyAction} title="See a step-by-step visual walkthrough of your code">Visualize</Button>}
+        <Button size="sm" variant="primary" icon={Send} onClick={doSubmit} loading={busyAction === 'submit'} disabled={!!busyAction} title={problem ? 'Submit for grading' : 'Pick a problem to submit'}>Submit</Button>
         {isDesktop && !showMentor && <Button size="sm" icon={Bot} onClick={() => setShowMentor(true)}>Mentor</Button>}
       </div>
     </div>
@@ -458,6 +535,7 @@ export default function Workspace({ mode = 'mentor' }) {
     <MentorPanel messages={messages} busy={mentorBusy} hintLevel={hintLevel} aiStatus={aiStatus} hasProblem={!!problem}
       onHint={() => ask('hint')} onNextHint={() => ask('next_hint')} onSolution={() => ask('solution', '', { confirm_solution: true })}
       onExplain={explain} onExplainError={explainError} onDebug={debug} onSend={(t) => ask('chat', t)} onClear={clearConversation}
+      onReview={review} onInjectBug={injectBug} onTrace={traceCode}
       onClose={isDesktop ? () => setShowMentor(false) : undefined} />
   )
 
@@ -467,6 +545,11 @@ export default function Workspace({ mode = 'mentor' }) {
       <Input label="Title" value={snippetTitle} onChange={(e) => setSnippetTitle(e.target.value)} maxLength={200} autoFocus
         onKeyDown={(e) => e.key === 'Enter' && doSave()} />
     </Modal>
+  )
+
+  const visualizer = (
+    <Visualizer open={visOpen} onClose={() => setVisOpen(false)} steps={visual?.steps || []}
+      finalOutput={visual?.final_output || ''} language={language} onJumpLine={jumpTo} />
   )
 
   if (!isDesktop) {
@@ -484,6 +567,7 @@ export default function Workspace({ mode = 'mentor' }) {
           {mobileView === 'mentor' && mentor}
         </div>
         {saveModal}
+        {visualizer}
       </div>
     )
   }
@@ -504,6 +588,7 @@ export default function Workspace({ mode = 'mentor' }) {
         </>
       )}
       {saveModal}
+      {visualizer}
     </div>
   )
 }

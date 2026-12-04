@@ -20,6 +20,7 @@ class User(Base):
     full_name: Mapped[str] = mapped_column(String(120))
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     hashed_password: Mapped[str] = mapped_column(String(255))
+    password_changed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     preferred_language: Mapped[str] = mapped_column(String(20), default="python")
     learning_level: Mapped[str] = mapped_column(String(20), default="beginner")
@@ -99,6 +100,8 @@ class TopicProgress(Base):
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     successful_attempts: Mapped[int] = mapped_column(Integer, default=0)
     problems_solved: Mapped[int] = mapped_column(Integer, default=0)
+    hints_used: Mapped[int] = mapped_column(Integer, default=0)
+    errors_count: Mapped[int] = mapped_column(Integer, default=0)
     mastery_score: Mapped[float] = mapped_column(Float, default=0.0)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
 

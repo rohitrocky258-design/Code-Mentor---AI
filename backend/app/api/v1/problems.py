@@ -20,8 +20,11 @@ def optional_user(creds: HTTPAuthorizationCredentials | None = Depends(_optional
         return None
     try:
         payload = decode_token(creds.credentials)
-    except AppError:
-        return None
+    except AppError as exc:
+        # Treat any invalid/expired token as anonymous browsing, but surface nothing else.
+        if exc.code in {"INVALID_TOKEN", "TOKEN_EXPIRED", "USER_NOT_FOUND"}:
+            return None
+        raise
     if db.get(RevokedToken, payload.get("jti", "")):
         return None
     return db.get(User, int(payload.get("sub", 0)))
@@ -54,6 +57,8 @@ def list_problems(
     language: str | None = Query(default=None, pattern="^(python|javascript|c|cpp|java)$"),
     status_filter: str | None = Query(default=None, alias="status", pattern="^(solved|attempted|unattempted)$"),
     search: str | None = Query(default=None, max_length=100),
+    limit: int = Query(default=200, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db), user: User | None = Depends(optional_user),
 ):
     q = select(Problem).order_by(Problem.id)
@@ -67,7 +72,8 @@ def list_problems(
         like = f"%{search.strip()}%"
         q = q.where(Problem.title.ilike(like) | Problem.description.ilike(like) | Problem.topic.ilike(like))
     status_map = user_problem_status(db, user)
-    items = [_summary(p, status_map) for p in db.execute(q).scalars()]
+    rows = db.execute(q.offset(offset).limit(limit)).scalars()
+    items = [_summary(p, status_map) for p in rows]
     if status_filter:
         items = [i for i in items if i["status"] == status_filter]
     return items

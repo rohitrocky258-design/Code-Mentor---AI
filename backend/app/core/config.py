@@ -1,7 +1,7 @@
 """Application settings, loaded from environment variables / .env file."""
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,11 +21,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24
     ADMIN_EMAILS: str = ""
 
-    # AI
-    GROQ_API_KEY: str = ""
-    GROQ_MODEL: str = "openai/gpt-oss-120b"
-    GROQ_MAX_TOKENS: int = 4096
-    GROQ_TIMEOUT_SECONDS: float = 60.0
+    # AI (Ollama, local OpenAI-compatible server)
+    OLLAMA_BASE_URL: str = "http://localhost:11434/v1"
+    OLLAMA_MODEL: str = "llama3.2:3b"
+    OLLAMA_MAX_TOKENS: int = 8192
+    OLLAMA_TIMEOUT_SECONDS: float = 120.0
 
     # Sandbox
     DOCKER_SANDBOX_IMAGE: str = "python:3.12-slim"   # Python image (kept for compatibility)
@@ -42,18 +42,21 @@ class Settings(BaseSettings):
     MAX_CODE_BYTES: int = 64_000
     MAX_STDIN_BYTES: int = 16_000
     MAX_OUTPUT_BYTES: int = 32_000
+    MAX_REQUEST_BYTES: int = 1_048_576  # reject request bodies larger than 1 MiB
 
     # Rate limits (requests per minute, per user)
     RATE_LIMIT_AI_PER_MIN: int = 20
     RATE_LIMIT_EXEC_PER_MIN: int = 30
 
-    @field_validator("GROQ_API_KEY")
-    @classmethod
-    def _strip_placeholder(cls, v: str) -> str:
-        v = (v or "").strip()
-        if v in {"", "your-groq-api-key-here"}:
-            return ""
-        return v
+    @model_validator(mode="after")
+    def _check_secret(self) -> "Settings":
+        placeholders = {"", "change-me-in-production-use-a-long-random-string", "replace-with-a-long-random-secret"}
+        if self.SECRET_KEY.strip() in placeholders and self.ENVIRONMENT == "production":
+            raise ValueError(
+                "SECRET_KEY must be changed from the default in production. "
+                "Generate one with: python -c \"import secrets; print(secrets.token_urlsafe(48))\""
+            )
+        return self
 
     @property
     def cors_origins_list(self) -> list[str]:
@@ -65,7 +68,7 @@ class Settings(BaseSettings):
 
     @property
     def ai_configured(self) -> bool:
-        return bool(self.GROQ_API_KEY)
+        return bool(self.OLLAMA_BASE_URL and self.OLLAMA_MODEL)
 
 
 @lru_cache

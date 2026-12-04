@@ -2,7 +2,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends, Query, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.database import get_db
@@ -17,7 +17,8 @@ router = APIRouter(tags=["learning"])
 @router.get("/recommendations")
 def get_recommendations(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     recs = learning.recommendations(db, user)
-    return {"message": learning.recommendation_message(recs), "items": recs}
+    return {"message": learning.recommendation_message(recs), "items": recs,
+            "weakness": learning.classify_weakness(db, user.id)}
 
 
 @router.get("/learning-path")
@@ -113,6 +114,14 @@ def analytics(days: int = Query(default=30, ge=7, le=365), user: User = Depends(
                        "test_pass_rate": round(100 * v["tests_passed"] / v["tests_total"], 1) if v["tests_total"] else 0}
                       for k, v in per_topic.items()]
     states = [s for s in learning.topic_states(db, user) if s["attempts"] > 0]
+    all_states = learning.topic_states(db, user)
+    topic_hints = [
+        {"topic": s["topic"], "name": s["name"], "hints_used": s["hints_used"],
+         "errors": s["errors_count"], "attempts": s["attempts"]}
+        for s in all_states if s["attempts"] > 0 or s["hints_used"] > 0 or s["errors_count"] > 0
+    ]
+    total_hints = sum(s["hints_used"] for s in all_states)
+    total_errors = sum(s["errors_count"] for s in all_states)
     by_lang = defaultdict(int)
     for s in executed:
         by_lang[s.language] += 1
@@ -132,7 +141,10 @@ def analytics(days: int = Query(default=30, ge=7, le=365), user: User = Depends(
         "languages": [{"language": k, "submissions": v} for k, v in sorted(by_lang.items(), key=lambda x: -x[1])],
         "status_breakdown": [{"status": k, "count": v} for k, v in status_counts.items()],
         "learning_progress": learning.user_stats(db, user),
+        "hints_used_total": total_hints,
+        "errors_total": total_errors,
+        "topic_hints": topic_hints,
         "has_data": bool(executed),
-        "activity_sessions": db.execute(select(LearningActivity.id).where(
-            LearningActivity.user_id == user.id, LearningActivity.created_at >= start)).scalars().all().__len__(),
+        "activity_sessions": db.execute(select(func.count(LearningActivity.id)).where(
+            LearningActivity.user_id == user.id, LearningActivity.created_at >= start)).scalar_one(),
     }
